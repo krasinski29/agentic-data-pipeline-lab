@@ -48,9 +48,10 @@ under `tests/`.
   `/quality-check`. Never claim tests pass or lint is clean without
   having just run it.
 - **To propose any change** — run `/open-pr`. It encodes this repo's
-  branch naming, Conventional Commits format, PR structure, and the
-  rule that **merges are always manual**, done by the repo owner, never
-  by the agent, even when CI is green.
+  branch naming, Conventional Commits format, and the rule that
+  **merges are always manual**, done by the repo owner, never by the
+  agent, even when CI is green. The PR title and description follow
+  the global `pr-description` skill, as in every repo of the account.
 - **To record an architecture decision** — run `/record-decision`. It
   encodes where each piece goes (Linear document for the reasoning,
   frozen ADR under `docs/decisions/`, issue description for the
