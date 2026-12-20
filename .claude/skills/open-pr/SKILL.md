@@ -1,10 +1,10 @@
 ---
 name: open-pr
-description: Open a pull request in this repo following its established convention — branch naming, Conventional Commits, structured PR body, and manual-merge-only. Use whenever changes are ready to be committed and proposed, in this project.
+description: Open a pull request in this repo following its established flow — quality-check, branch naming, Conventional Commits, PR title and description by the global pr-description skill, and manual-merge-only. Use whenever changes are ready to be committed and proposed, in this project. Do NOT use for writing or updating only the description of an existing PR (use pr-description) or for merging a PR, which the repo owner always does by hand.
 license: CC-BY-4.0
 metadata:
   author: krasinski29
-  version: '1.0.0'
+  version: '2.0.0'
 ---
 
 # Open a PR
@@ -45,15 +45,15 @@ not just a restatement of the diff>
 
 ```bash
 git push -u origin <branch-name>
-gh pr create --base main --title "<same as commit summary>" --body "..."
 ```
 
-PR body structure — use these headings:
+Write the PR title and description with the global `pr-description` skill — it is the account-wide convention and holds the title format and the description sections. This repo adds no format of its own; two inputs come from this flow: the title's type is the branch prefix from step 2, and the quality-check output from step 1 is the evidence for the description's verification section.
 
-- **What** — what changed, file by file if it's not obvious
-- **Why** — the reasoning; this is the part a diff alone doesn't show
-- **Verification** — the actual commands run and their actual output
-  (from step 1), not an assumption that it works
+Save the description to a temporary file and open the PR with `--body-file`, so the multi-line markdown reaches GitHub intact:
+
+```bash
+gh pr create --base main --title "<title>" --body-file <description-file>
+```
 
 ## 5. Wait for manual merge — never merge automatically
 
